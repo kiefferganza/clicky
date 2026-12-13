@@ -384,7 +384,7 @@ mod tests {
     fn keysyms() {
         assert_eq!(keysym_for(Key::F(1)), Some(0xFFBE));
         assert_eq!(keysym_for(Key::F(6)), Some(0xFFC3));
-        assert_eq!(keysym_for(Key::F(24)), Some(0xFFD6));
+        assert_eq!(keysym_for(Key::F(24)), Some(0xFFD5));
         assert_eq!(keysym_for(Key::F(0)), None);
         assert_eq!(keysym_for(Key::F(25)), None);
         assert_eq!(keysym_for(Key::Letter('A')), Some(0x61));
