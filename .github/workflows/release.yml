@@ -1,0 +1,60 @@
+name: Release
+
+# Builds unsigned installers on version tags and attaches them to a draft
+# GitHub Release. No code signing, notarization or updater.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # One universal binary covers Apple Silicon and Intel in a single download.
+          - platform: macos-latest
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+            args: '--target universal-apple-darwin --bundles app,dmg'
+          - platform: windows-latest
+            rust_targets: ''
+            args: '--bundles msi,nsis'
+          - platform: ubuntu-22.04
+            rust_targets: ''
+            args: '--bundles deb,appimage'
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libssl-dev patchelf
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Tauri CLI
+        run: cargo install tauri-cli --version '^2' --locked
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: app
+          tauriScript: cargo tauri
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Auto Click ${{ github.ref_name }}'
+          releaseBody: 'Unsigned builds. See the README for install notes per OS.'
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}

@@ -1,0 +1,20 @@
+[package]
+name = "autoclick-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Auto Click desktop app."
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+autoclick-core.workspace = true
+autoclick-input.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2", features = ["macos-private-api"] }
+env_logger = "0.11"
+dirs = "6"

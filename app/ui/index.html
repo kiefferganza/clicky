@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auto Click</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="loading" class="screen">Loading…</section>
+
+    <section id="error-screen" class="screen" hidden>
+      <h1>Auto Click can't start</h1>
+      <p id="error-message" class="error"></p>
+    </section>
+
+    <section id="permission-screen" class="screen" hidden>
+      <h1>Permission needed</h1>
+      <p>Auto Click can't send clicks until the following is set up. This screen updates by itself once it is.</p>
+      <div id="permission-list"></div>
+    </section>
+
+    <main id="main" hidden>
+      <div id="wayland-note" class="note" hidden>
+        <strong>Wayland: limited safety.</strong> Fixed Point, Self-Click Guard and
+        Corner Failsafe are unavailable because Wayland never reveals where the pointer is.
+        Use the Toggle Hotkey to stop a run.
+      </div>
+
+      <div id="status" class="status" data-phase="idle">
+        <div id="status-text" class="status-text">Idle</div>
+        <div id="status-detail" class="status-detail"></div>
+      </div>
+
+      <button id="toggle" class="primary" type="button">Start</button>
+      <p id="run-error" class="error" hidden></p>
+
+      <fieldset id="form">
+        <label class="row">
+          <span>Interval (ms)</span>
+          <input id="interval" type="number" min="1" step="1" />
+        </label>
+        <p id="interval-warning" class="warn" hidden>Under 10 ms may overload the target app or your system.</p>
+
+        <label class="row">
+          <span>Jitter (± ms)</span>
+          <input id="jitter" type="number" min="0" step="1" />
+        </label>
+
+        <label class="row">
+          <span>Mouse button</span>
+          <select id="button">
+            <option value="Left">Left</option>
+            <option value="Right">Right</option>
+            <option value="Middle">Middle</option>
+          </select>
+        </label>
+
+        <label class="row">
+          <span>Click kind</span>
+          <select id="kind">
+            <option value="Single">Single</option>
+            <option value="Double">Double</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <span>Target Mode</span>
+          <div class="group">
+            <label><input type="radio" name="target" value="Cursor" /> Cursor</label>
+            <label><input type="radio" name="target" value="FixedPoint" id="target-fixed" /> Fixed Point</label>
+          </div>
+        </div>
+        <div class="row sub">
+          <span id="fixed-point-text" class="muted">not picked</span>
+          <button id="pick-point" type="button">Pick point</button>
+        </div>
+        <p id="fixed-point-note" class="muted small" hidden>Fixed Point is unavailable on this platform.</p>
+
+        <div class="row">
+          <span>Stop Condition</span>
+          <select id="stop">
+            <option value="UntilStopped">Until stopped</option>
+            <option value="AfterClicks">After N clicks</option>
+            <option value="AfterDuration">After duration</option>
+          </select>
+        </div>
+        <label class="row sub" id="stop-clicks-row" hidden>
+          <span>Clicks</span>
+          <input id="stop-clicks" type="number" min="1" step="1" />
+        </label>
+        <label class="row sub" id="stop-duration-row" hidden>
+          <span>Seconds</span>
+          <input id="stop-duration" type="number" min="1" step="1" />
+        </label>
+
+        <div class="row">
+          <span>Toggle Hotkey</span>
+          <div class="group">
+            <kbd id="hotkey-label">F6</kbd>
+            <button id="hotkey-change" type="button">Change</button>
+          </div>
+        </div>
+        <p id="hotkey-hint" class="muted small" hidden></p>
+      </fieldset>
+      <p id="form-error" class="error" hidden></p>
+      <p id="hotkey-error" class="error" hidden></p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

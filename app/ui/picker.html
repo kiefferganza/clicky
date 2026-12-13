@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pick Fixed Point</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+      body {
+        background: rgba(0, 0, 0, 0.25);
+        cursor: crosshair;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 18px system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: #fff;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .hint { background: rgba(0, 0, 0, 0.7); padding: 12px 20px; border-radius: 10px; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div class="hint">Click anywhere to set the Fixed Point · Esc to cancel</div>
+    <script>
+      const { invoke } = window.__TAURI__.core;
+      window.addEventListener("click", (event) => {
+        if (event.button === 0) invoke("picker_commit");
+      });
+      window.addEventListener("contextmenu", (event) => event.preventDefault());
+      window.addEventListener("keydown", (event) => {
+        if (event.code === "Escape") invoke("picker_cancel");
+      });
+    </script>
+  </body>
+</html>

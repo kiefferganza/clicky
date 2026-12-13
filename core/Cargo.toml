@@ -1,0 +1,15 @@
+[package]
+name = "autoclick-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Click Run engine for Auto Click. No OS code."
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+log.workspace = true
+
+[features]
+testing = []

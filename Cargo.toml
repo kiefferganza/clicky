@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["core", "input", "app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+autoclick-core = { path = "core" }
+autoclick-input = { path = "input" }
+log = "0.4"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
